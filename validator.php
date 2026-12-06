@@ -17,9 +17,11 @@ if (isset($_POST['submit'])) {
 
     $faculty = "school-of-ict";
 
-    $sql = "SELECT * FROM QR_DATA WHERE INDEX_NUMBER = '$index';";
+    $sql = "SELECT * FROM QR_DATA WHERE INDEX_NUMBER = ?;";
 
     $stmt = $conn->prepare($sql);
+
+    $stmt->bind_param("s", $index);
 
     $stmt->execute();
 
@@ -28,9 +30,11 @@ if (isset($_POST['submit'])) {
     if ($stmt->num_rows() > 0) {
         $validation = "User Validated Successfully";
 
-        $data_select = "SELECT STUDENT_NAME, FACULTY FROM QR_DATA WHERE INDEX_NUMBER = '$index';";
+        $data_select = "SELECT STUDENT_NAME, FACULTY FROM QR_DATA WHERE INDEX_NUMBER = ?;";
 
         $stmt = $conn->prepare($data_select);
+
+        $stmt->bind_param("s", $index);
 
         $stmt->execute();
 
